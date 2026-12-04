@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Mes rendez-vous</title></head>
+<body>
+    <h1>Mes rendez-vous</h1>
+    <p>Compte connecté : {{ user.username }}</p>
+
+    {% for rdv in rendez_vous %}
+        <p>
+            {{ rdv.date_rdv|date:"d/m/Y à H:i" }} ·
+            Dr {{ rdv.medecin }} · {{ rdv.motif }} · {{ rdv.get_statut_display }}
+        </p>
+    {% empty %}
+        <p>Vous n’avez pas encore de rendez-vous.</p>
+    {% endfor %}
+
+    <h2>Demander un rendez-vous</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Enregistrer le rendez-vous</button>
+    </form>
+
+    <form method="post" action="{% url 'deconnexion_patient' %}">
+        {% csrf_token %}
+        <button type="submit">Se déconnecter</button>
+    </form>
+</body>
+</html>
